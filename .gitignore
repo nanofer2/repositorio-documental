@@ -1,0 +1,101 @@
+# Variables de entorno
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Entorno virtual
+venv/
+.venv/
+env/
+
+# Flask
+instance/
+.flaskenv
+
+# Archivos binarios del repositorio documental
+media/
+uploads/
+documentos_cargados/
+
+# Archivos temporales
+*.tmp
+*.log
+temp/
+
+# IDE
+.vscode/
+.idea/
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+
+# Pruebas y cobertura
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Distribución
+build/
+dist/
+*.egg-info/
+
+# Bases de datos locales
+*.sqlite
+*.sqlite3# Variables de entorno
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Entorno virtual
+venv/
+.venv/
+env/
+
+# Flask
+instance/
+.flaskenv
+
+# Archivos binarios del repositorio documental
+media/
+uploads/
+documentos_cargados/
+
+# Archivos temporales
+*.tmp
+*.log
+temp/
+
+# IDE
+.vscode/
+.idea/
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+
+# Pruebas y cobertura
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Distribución
+build/
+dist/
+*.egg-info/
+
+# Bases de datos locales
+*.sqlite
+*.sqlite3
