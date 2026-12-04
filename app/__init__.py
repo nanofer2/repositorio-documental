@@ -10,6 +10,9 @@ def create_app():
 
     app.config.from_object(Config)
 
+    # Registra los modelos en la metadata antes de que Flask-Migrate la consulte.
+    from app import models  # noqa: F401
+
     db.init_app(app)
     migrate.init_app(app, db)
     csrf.init_app(app)
