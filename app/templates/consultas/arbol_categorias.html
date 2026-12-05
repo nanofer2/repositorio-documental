@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Jerarquía de categorías | Nexo{% endblock %}
+{% block page_name %}Jerarquía de categorías{% endblock %}
+{% block head %}
+<style>
+  .category-tree { border-left:1px solid #e5ebf0; margin-left:10px; padding-left:18px; }
+  .category-node { border:1px solid #e8edf2; border-radius:12px; background:#fff; margin-bottom:10px; overflow:hidden; }
+  .category-node summary { list-style:none; cursor:pointer; display:flex; align-items:center; gap:12px; padding:15px 17px; }
+  .category-node summary::-webkit-details-marker { display:none; }
+  .category-node[open] > summary { border-bottom:1px solid #edf0f4; }
+  .category-folder { color:#c49336; font-size:19px; }
+  .category-name { color:#25374b; font-size:13px; font-weight:700; }
+  .category-meta { color:#8793a2; font-size:11px; margin-left:auto; }
+  .category-children { border-left:1px dashed #dce4eb; margin:11px 0 11px 20px; padding-left:14px; }
+  .category-document { display:flex; align-items:center; gap:11px; padding:10px 17px 10px 30px; border-bottom:1px solid #f0f2f5; text-decoration:none; }
+  .category-document:last-child { border-bottom:0; }
+  .category-document:hover { background:#f8fbfb; }
+  .category-file { color:#6f91aa; }
+  .category-doc-title { color:#33475b; font-size:12px; font-weight:600; }
+  .category-doc-meta { color:#8a96a4; font-size:10px; margin-top:3px; }
+</style>
+{% endblock %}
+{% macro render_nodes(nodos) %}
+  {% for nodo in nodos %}
+    <details class="category-node" open>
+      <summary><span class="category-folder">▰</span><span class="category-name">{{ nodo.nombre }}</span><span class="category-meta">{{ nodo.documentos|length }} documento{{ '' if nodo.documentos|length == 1 else 's' }} · {{ nodo.hijos|length }} subcategoría{{ '' if nodo.hijos|length == 1 else 's' }}</span></summary>
+      {% for documento in nodo.documentos %}<a class="category-document" href="{{ url_for('documentos.detalle', iddocumento=documento.iddocumento) }}"><span class="category-file">▤</span><span class="flex-grow-1"><span class="category-doc-title d-block">{{ documento.titulo or 'Documento sin título' }}</span><span class="category-doc-meta">{{ documento.codigo or 'Sin código' }}{% if documento.disciplina %} · {{ documento.disciplina }}{% endif %}{% if documento.proyecto %} · {{ documento.proyecto }}{% endif %}</span></span><span class="text-secondary small">↗</span></a>{% endfor %}
+      {% if nodo.hijos %}<div class="category-children">{{ render_nodes(nodo.hijos) }}</div>{% elif not nodo.documentos %}<div class="px-4 py-3 small text-secondary">Esta carpeta está vacía.</div>{% endif %}
+    </details>
+  {% endfor %}
+{% endmacro %}
+{% block content %}
+<div class="mb-4"><a class="small text-decoration-none" style="color:#168d80" href="{{ url_for('consultas.inicio') }}">← Todas las consultas</a><div class="eyebrow mt-4">Vista jerárquica</div><h1 class="welcome-title mb-2">Jerarquía de categorías</h1><p class="welcome-copy mb-0">Las categorías padre e hijas se muestran como carpetas; los documentos aparecen dentro de su categoría.</p></div>
+{% if raices %}<div class="category-tree">{{ render_nodes(raices) }}</div>{% else %}<section class="feature-card text-center py-5"><div class="feature-icon mx-auto">▦</div><h2 class="section-heading">Todavía no hay categorías</h2><p class="section-subtitle">Crea categorías y asigna documentos para construir esta jerarquía.</p><a class="btn btn-teal mt-2" href="{{ url_for('categorias.nueva') }}">Crear categoría</a></section>{% endif %}
+{% endblock %}

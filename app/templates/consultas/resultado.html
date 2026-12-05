@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}{{ titulo }} | Nexo{% endblock %}
+{% block page_name %}Consultas{% endblock %}
+{% block content %}
+<div class="mb-4"><a class="small text-decoration-none" style="color:#168d80" href="{{ url_for('consultas.inicio') }}">← Todas las consultas</a><div class="eyebrow mt-4">Consulta especializada</div><h1 class="welcome-title mb-2">{{ titulo }}</h1><p class="welcome-copy mb-0">{{ descripcion }}</p></div>
+<section class="feature-card p-0 overflow-hidden">{% if filas %}<div class="table-responsive"><table class="table align-middle mb-0"><thead class="table-light"><tr>{% for key, etiqueta in columnas %}<th class="{% if loop.first %}ps-4{% endif %}">{{ etiqueta }}</th>{% endfor %}</tr></thead><tbody>{% for fila in filas %}<tr>{% for key, etiqueta in columnas %}<td class="small {% if loop.first %}ps-4{% endif %}">{% if key == 'total_documentos' %}<span class="badge rounded-pill" style="background:#eaf7f5;color:#148d80">{{ fila[key] }}</span>{% elif key == 'estado' %}{{ 'Activo' if fila[key] else 'Inactivo' }}{% else %}{{ fila[key] or '—' }}{% endif %}</td>{% endfor %}</tr>{% endfor %}</tbody></table></div>{% else %}<div class="text-center py-5 px-3"><div class="feature-icon mx-auto mb-3">⌕</div><h2 class="section-heading">No hay resultados para mostrar</h2><p class="section-subtitle">Cuando existan registros que coincidan con esta consulta, aparecerán aquí.</p></div>{% endif %}</section>
+<div class="small text-secondary mt-3">{{ filas|length }} resultado{{ '' if filas|length == 1 else 's' }}</div>
+{% endblock %}

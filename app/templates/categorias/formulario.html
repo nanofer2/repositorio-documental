@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% set es_edicion = categoria is not none %}
+{% block title %}{{ 'Editar' if es_edicion else 'Nueva' }} categoría | Nexo{% endblock %}
+{% block page_name %}Categorías{% endblock %}
+{% block content %}
+<div class="mb-4"><a class="small text-decoration-none" style="color:#168d80" href="{{ url_for('categorias.listar') }}">← Volver a categorías</a><div class="eyebrow mt-4">Organización</div><h1 class="welcome-title mb-2">{{ 'Editar categoría' if es_edicion else 'Nueva categoría' }}</h1></div>
+{% if error %}<div class="alert alert-danger">{{ error }}</div>{% endif %}
+<form class="feature-card" method="post" action="{{ url_for('categorias.editar', idcategoria=categoria.idcategoria) if es_edicion else url_for('categorias.crear') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><div class="mb-3"><label class="form-label small fw-semibold" for="nombre">Nombre</label><input class="form-control" id="nombre" name="nombre" maxlength="100" required value="{{ categoria.nombre if es_edicion else '' }}"></div><div class="mb-4"><label class="form-label small fw-semibold" for="idcategoriapadre">Categoría padre</label><select class="form-select" id="idcategoriapadre" name="idcategoriapadre"><option value="">Ninguna (categoría raíz)</option>{% for item in categorias %}<option value="{{ item.idcategoria }}" {% if es_edicion and categoria.idcategoriapadre == item.idcategoria %}selected{% endif %}>{{ item.nombre }}</option>{% endfor %}</select></div><div class="d-flex justify-content-end gap-2"><a class="btn btn-light" href="{{ url_for('categorias.listar') }}">Cancelar</a><button class="btn btn-teal" type="submit">Guardar categoría</button></div></form>
+{% endblock %}

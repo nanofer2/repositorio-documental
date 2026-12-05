@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Consultas | Nexo{% endblock %}
+{% block page_name %}Consultas{% endblock %}
+{% block content %}
+<div class="mb-4"><div class="eyebrow">Exploración</div><h1 class="welcome-title mb-2">Consultas del repositorio</h1><p class="welcome-copy mb-0">Revisa resúmenes y listados que ayudan a entender el estado de la documentación técnica.</p></div>
+<div class="row g-3">
+  <div class="col-12 col-lg-4"><a class="feature-card" href="{{ url_for('consultas.documentos_por_categoria_y_tipo') }}"><span class="feature-icon">▦</span><h3>Documentos por categoría y tipo</h3><p>Compara la cantidad de documentos dentro de cada grupo documental.</p><span class="d-inline-block mt-3 small fw-semibold" style="color:#148d80">Abrir consulta →</span></a></div>
+  <div class="col-12 col-lg-4"><a class="feature-card" href="{{ url_for('consultas.versiones_vigentes') }}"><span class="feature-icon">✓</span><h3>Versiones vigentes</h3><p>Consulta versiones vigentes junto con la información de sus archivos.</p><span class="d-inline-block mt-3 small fw-semibold" style="color:#148d80">Abrir consulta →</span></a></div>
+  <div class="col-12 col-lg-4"><a class="feature-card" href="{{ url_for('consultas.documentos_sin_version_vigente') }}"><span class="feature-icon">◷</span><h3>Documentos sin versión vigente</h3><p>Identifica documentos que aún no cuentan con una versión marcada como vigente.</p><span class="d-inline-block mt-3 small fw-semibold" style="color:#148d80">Abrir consulta →</span></a></div>
+  <div class="col-12 col-lg-4"><a class="feature-card" href="{{ url_for('consultas.arbol_documentos_por_tipo') }}"><span class="feature-icon">▰</span><h3>Carpetas por tipo documental</h3><p>Explora los documentos agrupados como archivos dentro de carpetas por tipo.</p><span class="d-inline-block mt-3 small fw-semibold" style="color:#148d80">Abrir árbol →</span></a></div>
+  <div class="col-12 col-lg-4"><a class="feature-card" href="{{ url_for('consultas.arbol_categorias') }}"><span class="feature-icon">▦</span><h3>Jerarquía de categorías</h3><p>Explora categorías padre e hijas como carpetas, con sus documentos organizados dentro.</p><span class="d-inline-block mt-3 small fw-semibold" style="color:#148d80">Abrir árbol →</span></a></div>
+</div>
+{% endblock %}

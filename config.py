@@ -30,8 +30,8 @@ class Config:
         "instance/documentos"
     )
 
-    MAX_CONTENT_LENGTH = (
-        int(os.getenv("MAX_CONTENT_LENGTH_MB", "50"))
-        * 1024
-        * 1024
-    )
+    # La variable local puede reducir el límite, pero nunca elevarlo por encima
+    # de 25 MB.
+    MAX_CONTENT_LENGTH = max(
+        1, min(int(os.getenv("MAX_CONTENT_LENGTH_MB", "25")), 25)
+    ) * 1024 * 1024

@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Carpetas por tipo documental | Nexo{% endblock %}
+{% block page_name %}Árbol documental{% endblock %}
+{% block head %}
+<style>
+  .folder-tree { border-left:1px solid #e5ebf0; margin-left:10px; padding-left:18px; }
+  .folder-node { border:1px solid #e8edf2; border-radius:12px; background:#fff; margin-bottom:10px; overflow:hidden; }
+  .folder-node summary { list-style:none; cursor:pointer; display:flex; align-items:center; gap:12px; padding:15px 17px; }
+  .folder-node summary::-webkit-details-marker { display:none; }
+  .folder-node[open] summary { border-bottom:1px solid #edf0f4; }
+  .folder-icon { color:#c49336; font-size:20px; }
+  .folder-title { color:#25374b; font-size:13px; font-weight:700; }
+  .folder-count { color:#8793a2; font-size:11px; margin-left:auto; }
+  .document-row { display:flex; align-items:center; gap:11px; padding:11px 17px 11px 30px; border-bottom:1px solid #f0f2f5; text-decoration:none; }
+  .document-row:last-child { border-bottom:0; }
+  .document-row:hover { background:#f8fbfb; }
+  .document-icon { color:#6f91aa; }
+  .document-title { color:#33475b; font-size:12px; font-weight:600; }
+  .document-meta { color:#8a96a4; font-size:10px; margin-top:3px; }
+</style>
+{% endblock %}
+{% block content %}
+<div class="mb-4"><a class="small text-decoration-none" style="color:#168d80" href="{{ url_for('consultas.inicio') }}">← Todas las consultas</a><div class="eyebrow mt-4">Vista jerárquica</div><h1 class="welcome-title mb-2">Documentos por tipo</h1><p class="welcome-copy mb-0">Cada tipo documental funciona como una carpeta; dentro aparecen sus documentos.</p></div>
+{% if grupos %}<div class="folder-tree">{% for grupo in grupos %}<details class="folder-node" open><summary><span class="folder-icon">▰</span><span class="folder-title">{{ grupo.nombre }}</span><span class="folder-count">{{ grupo.documentos|length }} documento{{ '' if grupo.documentos|length == 1 else 's' }}</span></summary>
+  {% if grupo.documentos %}{% for documento in grupo.documentos %}<a class="document-row" href="{{ url_for('documentos.detalle', iddocumento=documento.iddocumento) }}"><span class="document-icon">▤</span><span class="flex-grow-1"><span class="document-title d-block">{{ documento.titulo or 'Documento sin título' }}</span><span class="document-meta">{{ documento.codigo or 'Sin código' }}{% if documento.disciplina %} · {{ documento.disciplina }}{% endif %}{% if documento.proyecto %} · {{ documento.proyecto }}{% endif %}</span></span><span class="text-secondary small">↗</span></a>{% endfor %}{% else %}<div class="px-4 py-3 small text-secondary">Esta carpeta todavía no tiene documentos.</div>{% endif %}
+</details>{% endfor %}</div>{% else %}<section class="feature-card text-center py-5"><div class="feature-icon mx-auto">▰</div><h2 class="section-heading">No hay tipos documentales para mostrar</h2><p class="section-subtitle">Crea tipos documentales y registra documentos para formar el árbol.</p><a class="btn btn-teal mt-2" href="{{ url_for('tipos_documento.nuevo') }}">Crear tipo documental</a></section>{% endif %}
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Inicio | Nexo{% endblock %}
+{% block content %}
+<section class="mb-4 mb-lg-5">
+  <div class="eyebrow">Tu espacio de ingeniería</div>
+  <h1 class="welcome-title">Bienvenido a tu repositorio</h1>
+  <p class="welcome-copy mb-0">Encuentra y organiza la documentación técnica de tus proyectos en un espacio claro, conectado y fácil de consultar.</p>
+</section>
+
+<section class="hero-card mb-4 mb-lg-5" aria-labelledby="hero-title">
+  <div class="hero-content">
+    <div class="hero-kicker">Documentación, en contexto</div>
+    <h2 id="hero-title">Todo el conocimiento técnico, en un solo lugar.</h2>
+    <p>Explora documentos, manuales, procedimientos y especificaciones con su información organizada para acompañar el trabajo de ingeniería.</p>
+    <div class="d-flex flex-wrap gap-2">
+      <a class="btn btn-teal" href="{{ url_for('documentos.nuevo') }}">Registrar documento <span class="ms-2">→</span></a>
+      <a class="btn btn-hero-outline" href="{{ url_for('documentos.listado') }}">Explorar documentos</a>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="quick-links-title" class="mb-4">
+  <div class="d-flex justify-content-between align-items-end mb-3">
+    <div><h2 id="quick-links-title" class="section-heading mb-0">Accesos rápidos</h2><div class="section-subtitle">Navega por las áreas principales del repositorio.</div></div>
+  </div>
+  <div class="row g-3">
+    <div class="col-12 col-sm-6 col-xl-3"><a class="feature-card" href="{{ url_for('documentos.listado') }}"><span class="feature-arrow">↗</span><span class="feature-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 3.75h8l4 4V20a.75.75 0 0 1-.75.75h-11.5A.75.75 0 0 1 5 20V4.5a.75.75 0 0 1 1-.75Z" stroke="currentColor" stroke-width="1.7"/><path d="M13.5 4v4h4M8.5 12h7M8.5 15.5h7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span><h3>Documentos</h3><p>Consulta el catálogo documental y encuentra la información que necesitas.</p></a></div>
+    <div class="col-12 col-sm-6 col-xl-3"><a class="feature-card" href="{{ url_for('categorias.listar') }}"><span class="feature-arrow">↗</span><span class="feature-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="4" width="7" height="6.5" rx="1.5" stroke="currentColor" stroke-width="1.7"/><rect x="13.5" y="4" width="7" height="6.5" rx="1.5" stroke="currentColor" stroke-width="1.7"/><rect x="3.5" y="13.5" width="7" height="6.5" rx="1.5" stroke="currentColor" stroke-width="1.7"/><rect x="13.5" y="13.5" width="7" height="6.5" rx="1.5" stroke="currentColor" stroke-width="1.7"/></svg></span><h3>Categorías</h3><p>Explora la estructura temática que organiza los documentos.</p></a></div>
+    <div class="col-12 col-sm-6 col-xl-3"><a class="feature-card" href="{{ url_for('tipos_documento.listar') }}"><span class="feature-arrow">↗</span><span class="feature-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 5.5A1.5 1.5 0 0 1 6.5 4H19v15H6.5A1.5 1.5 0 0 0 5 20.5v-15Z" stroke="currentColor" stroke-width="1.7"/><path d="M5 6v14M9 8h6M9 11h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span><h3>Tipos documentales</h3><p>Revisa las clases de documentación técnica disponibles.</p></a></div>
+    <div class="col-12 col-sm-6 col-xl-3"><a class="feature-card" href="{{ url_for('palabras_clave.listar') }}"><span class="feature-arrow">↗</span><span class="feature-icon">⌗</span><h3>Palabras clave</h3><p>Administra etiquetas para describir y encontrar documentos.</p></a></div>
+    <div class="col-12 col-sm-6 col-xl-3"><a class="feature-card" href="{{ url_for('consultas.inicio') }}"><span class="feature-arrow">↗</span><span class="feature-icon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 19.5h16M6 17V11m6 6V5m6 12v-9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="m5 8 6-4 6 3 3-2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3>Consultas</h3><p>Accede a vistas resumidas del contenido del repositorio.</p></a></div>
+  </div>
+</section>
+
+<section class="bottom-strip d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2">
+  <div><div class="fw-bold" style="font-size:12px">Un punto de encuentro para la información técnica</div><div class="section-subtitle">Manuales, procedimientos y especificaciones de ingeniería.</div></div>
+  <a class="small fw-semibold text-decoration-none" style="color:#148d80" href="{{ url_for('documentos.listado') }}">Ir al repositorio <span class="ms-1">→</span></a>
+</section>
+{% endblock %}
