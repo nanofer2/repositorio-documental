@@ -22,12 +22,14 @@ def create_app():
     from app.routes.categorias import categorias_bp
     from app.routes.consultas import consultas_bp
     from app.routes.documentos import documentos_bp
+    from app.routes.indicadores import indicadores_bp
     from app.routes.palabras_clave import palabras_clave_bp
     from app.routes.relaciones_documentos import relaciones_bp
     from app.routes.tipos_documento import tipos_documento_bp
     from app.routes.versiones import versiones_bp
 
     app.register_blueprint(documentos_bp, url_prefix="/documentos")
+    app.register_blueprint(indicadores_bp, url_prefix="/indicadores")
     app.register_blueprint(consultas_bp, url_prefix="/consultas")
     app.register_blueprint(categorias_bp, url_prefix="/categorias")
     app.register_blueprint(tipos_documento_bp, url_prefix="/tipos-documento")

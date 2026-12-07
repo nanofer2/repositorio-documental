@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Indicadores | Nexo{% endblock %}
+{% block page_name %}Indicadores{% endblock %}
+{% block content %}
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-4">
+  <div><div class="eyebrow">Resumen del repositorio</div><h1 class="welcome-title mb-2">Tablero de indicadores</h1><p class="welcome-copy mb-0">Una vista rápida de cómo están organizados los documentos.</p></div>
+  <a class="btn btn-teal" href="{{ url_for('documentos.listado') }}">Ver documentos</a>
+</div>
+<div class="row g-3 mb-4">
+  <div class="col-6 col-xl-3"><article class="feature-card"><div class="section-subtitle">Documentos registrados</div><div class="display-6 fw-bold mt-2">{{ total_documentos }}</div><div class="small text-secondary mt-2">Total en el repositorio</div></article></div>
+  <div class="col-6 col-xl-3"><article class="feature-card"><div class="section-subtitle">Documentos activos</div><div class="display-6 fw-bold mt-2" style="color:#168d80">{{ total_activos }}</div><div class="small text-secondary mt-2">{{ total_inactivos }} inactivos · {{ total_sin_estado }} sin estado</div></article></div>
+  <div class="col-6 col-xl-3"><article class="feature-card"><div class="section-subtitle">Con categoría</div><div class="display-6 fw-bold mt-2">{{ porcentaje_categorizados }}%</div><div class="small text-secondary mt-2">{{ total_categorizados }} de {{ total_documentos }} documentos</div></article></div>
+  <div class="col-6 col-xl-3"><article class="feature-card"><div class="section-subtitle">Sin categoría</div><div class="display-6 fw-bold mt-2" style="color:#b7791f">{{ sin_categoria }}</div><div class="small text-secondary mt-2">Pendientes de clasificación</div></article></div>
+</div>
+<div class="row g-3">
+  <div class="col-12 col-xl-6"><section class="feature-card">
+    <div class="section-heading">Categorías con más documentos</div><div class="section-subtitle mb-4">Conteo por categoría asignada directamente</div>
+    {% if categorias %}{% for fila in categorias[:8] %}<div class="mb-3"><div class="d-flex justify-content-between gap-3 small mb-1"><span class="text-truncate">{{ fila.nombre or 'Sin nombre' }}</span><span class="fw-bold">{{ fila.total }}</span></div><div class="progress" role="progressbar" aria-label="{{ fila.nombre or 'Categoría' }}" aria-valuenow="{{ fila.total }}" aria-valuemin="0" aria-valuemax="{{ max_categoria }}" style="height:8px"><div class="progress-bar" style="width:{{ (fila.total * 100 / max_categoria) if max_categoria else 0 }}%;background:#16a995"></div></div></div>{% endfor %}
+    <div class="border-top mt-4 pt-4"><div class="section-heading">Proporción por categoría</div><div class="section-subtitle mb-3">Participación sobre todos los documentos registrados</div><div class="d-flex flex-column flex-sm-row align-items-center gap-4"><div role="img" aria-label="Gráfico de torta: proporción de documentos por categoría" style="width:190px;height:190px;flex:0 0 190px;border-radius:50%;background:conic-gradient({{ gradiente_torta }});box-shadow:inset 0 0 0 1px #00000008"></div><ul class="list-unstyled small mb-0 w-100">{% for porcion in porciones_torta %}<li class="d-flex align-items-center justify-content-between gap-3 py-1"><span class="d-flex align-items-center gap-2 text-truncate"><span class="rounded-circle" style="width:10px;height:10px;flex:0 0 10px;background:{{ porcion.color }}"></span><span class="text-truncate">{{ porcion.nombre }}</span></span><span class="text-nowrap fw-semibold">{{ porcion.total }} · {{ porcion.porcentaje }}%</span></li>{% endfor %}</ul></div><div class="small text-secondary mt-3">Se muestran las 7 categorías principales; las demás se agrupan. Los documentos sin categoría también aparecen en el gráfico.</div></div>
+    {% else %}<p class="small text-secondary mb-0">Aún no hay categorías registradas.</p>{% endif %}
+  </section></div>
+  <div class="col-12 col-xl-6"><section class="feature-card">
+    <div class="section-heading">Documentos por tipo</div><div class="section-subtitle mb-4">Tipos documentales con más registros</div>
+    {% if tipos %}{% for fila in tipos %}<div class="mb-3"><div class="d-flex justify-content-between gap-3 small mb-1"><span class="text-truncate">{{ fila.nombre or 'Sin nombre' }}</span><span class="fw-bold">{{ fila.total }}</span></div><div class="progress" role="progressbar" aria-label="{{ fila.nombre or 'Tipo documental' }}" aria-valuenow="{{ fila.total }}" aria-valuemin="0" aria-valuemax="{{ max_tipo }}" style="height:8px"><div class="progress-bar" style="width:{{ (fila.total * 100 / max_tipo) if max_tipo else 0 }}%;background:#4d78a8"></div></div></div>{% endfor %}{% else %}<p class="small text-secondary mb-0">Aún no hay tipos documentales registrados.</p>{% endif %}
+  </section></div>
+</div>
+<div class="small text-secondary mt-3">{{ sin_tipo }} documento{{ '' if sin_tipo == 1 else 's' }} sin tipo documental. Las categorías muestran el conteo directo; los documentos de subcategorías no se suman en la categoría padre.</div>
+{% endblock %}

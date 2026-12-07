@@ -19,9 +19,87 @@
     <div class="col-md-4"><label class="form-label small fw-semibold" for="fecha_creacion">Fecha de creación</label><input class="form-control" type="date" id="fecha_creacion" name="fecha_creacion" value="{{ documento.fecha_creacion.isoformat() if es_edicion and documento.fecha_creacion else '' }}"></div>
     <div class="col-md-4"><label class="form-label small fw-semibold" for="fecha_vigencia">Fecha de vigencia</label><input class="form-control" type="date" id="fecha_vigencia" name="fecha_vigencia" value="{{ documento.fecha_vigencia.isoformat() if es_edicion and documento.fecha_vigencia else '' }}"></div>
     <div class="col-md-4"><label class="form-label small fw-semibold" for="estado">Estado</label><select class="form-select" id="estado" name="estado"><option value="1" {% if not es_edicion or documento.estado == 1 %}selected{% endif %}>Activo</option><option value="0" {% if es_edicion and documento.estado == 0 %}selected{% endif %}>Inactivo</option></select></div>
-    <div class="col-12"><label class="form-label small fw-semibold" for="palabras_clave">Palabras clave</label><input class="form-control" id="palabras_clave" name="palabras_clave" value="{{ documento.palabras_clave|map(attribute='nombre')|join(', ') if es_edicion else '' }}" placeholder="Separadas por coma"><div class="form-text">Puedes usar palabras existentes o añadir nuevas; sepáralas con comas.</div></div>
+    <div class="col-12"><label class="form-label small fw-semibold" for="palabras_clave_busqueda">Palabras clave</label><div class="position-relative"><div id="palabras_clave_etiquetas" class="d-flex flex-wrap gap-2 mb-2"></div><input class="form-control" id="palabras_clave_busqueda" type="text" autocomplete="off" placeholder="Escribe para buscar o agregar una palabra"><input type="hidden" id="palabras_clave" name="palabras_clave" value="{{ documento.palabras_clave|map(attribute='nombre')|join(', ') if es_edicion else '' }}"><div id="palabras_clave_sugerencias" class="list-group position-absolute w-100 shadow-sm" style="z-index:5;display:none;max-height:220px;overflow:auto"></div></div><div class="form-text">Selecciona una sugerencia o escribe una nueva y pulsa Enter o coma.</div></div>
     <div class="col-12"><label class="form-label small fw-semibold" for="archivo">Archivo del documento{% if es_edicion %} (opcional){% endif %}</label><input class="form-control" type="file" id="archivo" name="archivo" {% if not es_edicion %}required{% endif %}><div class="form-text">El archivo se guardará en la carpeta del repositorio. Tamaño máximo: 25 MB.{% if es_edicion %} Si agregas otro archivo, se registrará como una nueva versión vigente.{% endif %}</div></div>
   </div>
   <div class="d-flex justify-content-end gap-2 mt-4"><a class="btn btn-light" href="{{ url_for('documentos.listado') }}">Cancelar</a><button class="btn btn-teal" type="submit">{{ 'Guardar cambios' if es_edicion else 'Registrar documento' }}</button></div>
 </form>
+{% endblock %}
+{% block scripts %}
+<script>
+(() => {
+  const disponibles = {{ palabras | map(attribute='nombre') | list | tojson }};
+  const hidden = document.getElementById('palabras_clave');
+  const input = document.getElementById('palabras_clave_busqueda');
+  const etiquetas = document.getElementById('palabras_clave_etiquetas');
+  const sugerencias = document.getElementById('palabras_clave_sugerencias');
+  const seleccionadas = hidden.value.split(',').map(item => item.trim()).filter(Boolean);
+  const normalizar = valor => valor.trim().toLocaleLowerCase();
+
+  function sincronizar() {
+    hidden.value = seleccionadas.join(', ');
+    etiquetas.replaceChildren();
+    seleccionadas.forEach(nombre => {
+      const etiqueta = document.createElement('span');
+      etiqueta.className = 'badge rounded-pill d-inline-flex align-items-center gap-2';
+      etiqueta.style.cssText = 'background:#eaf7f5;color:#148d80;padding:8px 10px';
+      const texto = document.createElement('span');
+      texto.textContent = nombre;
+      const quitar = document.createElement('button');
+      quitar.type = 'button';
+      quitar.className = 'btn-close';
+      quitar.setAttribute('aria-label', `Quitar ${nombre}`);
+      quitar.style.cssText = 'font-size:8px';
+      quitar.addEventListener('click', () => {
+        const indice = seleccionadas.findIndex(item => normalizar(item) === normalizar(nombre));
+        if (indice >= 0) seleccionadas.splice(indice, 1);
+        sincronizar();
+      });
+      etiqueta.append(texto, quitar);
+      etiquetas.append(etiqueta);
+    });
+  }
+
+  function agregar(valor) {
+    const nombre = valor.trim();
+    if (nombre && !seleccionadas.some(item => normalizar(item) === normalizar(nombre))) seleccionadas.push(nombre);
+    input.value = '';
+    sugerencias.style.display = 'none';
+    sincronizar();
+    input.focus();
+  }
+
+  function mostrarSugerencias() {
+    const consulta = normalizar(input.value);
+    sugerencias.replaceChildren();
+    if (!consulta) { sugerencias.style.display = 'none'; return; }
+    const coincidencias = disponibles.filter(nombre => normalizar(nombre).includes(consulta)
+      && !seleccionadas.some(item => normalizar(item) === normalizar(nombre))).slice(0, 8);
+    coincidencias.forEach(nombre => {
+      const opcion = document.createElement('button');
+      opcion.type = 'button';
+      opcion.className = 'list-group-item list-group-item-action small';
+      opcion.textContent = nombre;
+      opcion.addEventListener('click', () => agregar(nombre));
+      sugerencias.append(opcion);
+    });
+    sugerencias.style.display = coincidencias.length ? 'block' : 'none';
+  }
+
+  input.addEventListener('input', mostrarSugerencias);
+  input.addEventListener('keydown', event => {
+    if (event.key === 'Enter' || event.key === ',') {
+      event.preventDefault();
+      const primera = sugerencias.querySelector('button');
+      agregar(primera ? primera.textContent : input.value);
+    } else if (event.key === 'Escape') {
+      sugerencias.style.display = 'none';
+    }
+  });
+  document.addEventListener('click', event => {
+    if (!sugerencias.contains(event.target) && event.target !== input) sugerencias.style.display = 'none';
+  });
+  sincronizar();
+})();
+</script>
 {% endblock %}

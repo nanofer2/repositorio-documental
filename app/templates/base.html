@@ -95,6 +95,7 @@
       <nav class="nav flex-column" aria-label="Navegación principal">
         <a class="side-link {% if request.endpoint == 'index' %}active{% endif %}" href="{{ url_for('index') }}"><span class="side-icon">⌂</span> Inicio</a>
         <a class="side-link {% if request.blueprint == 'documentos' %}active{% endif %}" href="{{ url_for('documentos.listado') }}"><span class="side-icon">▤</span> Documentos</a>
+        <a class="side-link {% if request.blueprint == 'indicadores' %}active{% endif %}" href="{{ url_for('indicadores.tablero') }}"><span class="side-icon">▥</span> Indicadores</a>
         <a class="side-link {% if request.blueprint == 'consultas' %}active{% endif %}" href="{{ url_for('consultas.inicio') }}"><span class="side-icon">⌕</span> Consultas</a>
       </nav>
       <div class="nav-label mt-4">Organización</div>
@@ -127,7 +128,7 @@
       <div class="offcanvas-header"><a class="brand p-0" href="{{ url_for('index') }}"><span class="brand-mark">✳</span><span><span class="brand-name d-block">Nexo</span><span class="brand-caption d-block">Repositorio técnico</span></span></a><button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Cerrar"></button></div>
       <div class="offcanvas-body pt-0">
         <div class="nav-label">Espacio de trabajo</div>
-        <a class="side-link" href="{{ url_for('index') }}">⌂ &nbsp; Inicio</a><a class="side-link" href="{{ url_for('documentos.listado') }}">▤ &nbsp; Documentos</a><a class="side-link" href="{{ url_for('consultas.inicio') }}">⌕ &nbsp; Consultas</a>
+        <a class="side-link" href="{{ url_for('index') }}">⌂ &nbsp; Inicio</a><a class="side-link" href="{{ url_for('documentos.listado') }}">▤ &nbsp; Documentos</a><a class="side-link" href="{{ url_for('indicadores.tablero') }}">▥ &nbsp; Indicadores</a><a class="side-link" href="{{ url_for('consultas.inicio') }}">⌕ &nbsp; Consultas</a>
         <div class="nav-label mt-4">Organización</div>
         <a class="side-link" href="{{ url_for('categorias.listar') }}">▦ &nbsp; Categorías</a><a class="side-link" href="{{ url_for('tipos_documento.listar') }}">◫ &nbsp; Tipos documentales</a><a class="side-link" href="{{ url_for('palabras_clave.listar') }}">⌗ &nbsp; Palabras clave</a>
       </div>
